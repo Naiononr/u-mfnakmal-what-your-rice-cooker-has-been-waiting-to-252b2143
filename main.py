@@ -16,6 +16,10 @@ def main():
         raise SystemExit("entry line must not be blank")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry line must be a single line")
+    if line != line.strip():
+        raise SystemExit("entry line must not start or end with whitespace")
+    if any(ord(ch) < 0x20 for ch in line):
+        raise SystemExit("entry line must not contain control characters")
     if not 1 <= len(line) <= 140:
         raise SystemExit(f"entry line must be 1-140 characters, got {len(line)}")
     line.encode("utf-8")  # must be valid UTF-8
